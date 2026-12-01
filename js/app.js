@@ -80,7 +80,7 @@ App.ui = (function () {
   const perLabel = per => (per > 1 ? ` · 문제마다 별 ${per}개` : '');
 
   return {
-    topbar, toast, shake, finish, perLabel,
+    topbar, toast, shake, finish, perLabel, whoChip,
     onResize(fn) { resizeHandler = fn; },
     clearResize() { resizeHandler = null; },
   };
@@ -98,7 +98,7 @@ App.home = function () {
   const art = App.art;
   const app = document.getElementById('app');
   app.innerHTML = `
-    <header class="topbar"><span style="flex:1"></span><button class="btn icon small" id="toMusic" aria-label="배경 음악 ${App.sound.bgm.enabled() ? '끄기' : '켜기'}" aria-pressed="${App.sound.bgm.enabled()}">${art.icon(App.sound.bgm.enabled() ? 'music' : 'music-off', 24)}</button><button class="btn icon small" id="toParent" aria-label="부모님 방">${art.icon('lock', 22)}</button></header>
+    <header class="topbar"><span style="flex:1"></span>${App.store.sync.slot() ? '' : `<button class="who-chip" id="pickName">${art.icon('person', 20)}<span>이름 고르기</span></button>`}${App.ui.whoChip()}<button class="btn icon small" id="toMusic" aria-label="배경 음악 ${App.sound.bgm.enabled() ? '끄기' : '켜기'}" aria-pressed="${App.sound.bgm.enabled()}">${art.icon(App.sound.bgm.enabled() ? 'music' : 'music-off', 24)}</button><button class="btn icon small" id="toParent" aria-label="부모님 방">${art.icon('lock', 22)}</button></header>
     <section class="home">
       <h1>오늘은 뭐 하고 놀까?</h1>
       <div class="subjects">
@@ -120,6 +120,8 @@ App.home = function () {
   app.querySelector('#toKorean').addEventListener('click', () => { App.sound.tap(); App.go('korean'); });
   app.querySelector('#toFriends').addEventListener('click', () => { App.sound.tap(); App.friends.screen(); });
   app.querySelector('#toParent').addEventListener('click', () => { App.sound.tap(); App.korean.gate(); });
+  const pickName = app.querySelector('#pickName') || app.querySelector('#tb-who');
+  if (pickName) pickName.addEventListener('click', () => { App.sound.tap(); App.chooseSave(true); });
   app.querySelector('#toMusic').addEventListener('click', () => {
     const on = !App.sound.bgm.enabled();
     if (on && App.store.get('mute', false)) { App.ui.toast('부모님 방에서 소리 끄기를 풀어 주세요'); return; }

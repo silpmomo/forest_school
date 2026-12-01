@@ -1,5 +1,5 @@
 // 오프라인에서도 열리도록: 먼저 네트워크, 실패하면 저장해 둔 파일
-const CACHE = 'ona-v10';
+const CACHE = 'ona-v11';
 const FILES = [
   './', 'index.html', 'css/app.css', 'manifest.webmanifest', 'icon.svg',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png', 'icons/apple-touch-icon.png',
@@ -31,7 +31,8 @@ self.addEventListener('fetch', e => {
   // 기록 저장 주소는 저장해 두지 않는다 (늘 서버에 직접)
   if (url.origin !== location.origin || url.pathname.includes('/api/')) return;
   e.respondWith(
-    fetch(e.request)
+    // 늘 서버에 새 파일이 있는지 확인한다 (GitHub Pages가 주는 10분 캐시를 쓰지 않음)
+    fetch(e.request, { cache: 'no-cache' })
       .then(res => {
         if (res.ok) {
           const copy = res.clone();
