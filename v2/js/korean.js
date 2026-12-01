@@ -806,7 +806,7 @@ App.korean = (function () {
         <div class="panel">
           <h3>기록 저장</h3>
           <p class="hint">별, 동물 친구, 받아쓰기 기록을 지키는 방법이에요.</p>
-          <p style="font-size:17px" id="slotInfo">${App.store.sync.slot() ? `이 기기의 기록 이름: <b>${esc(App.store.sync.slot())}</b> — 집 PC(서버)에 자동으로 저장돼요.` : '집 PC에 기록 이름을 정하지 않았어요. 브라우저 기록이 지워지면 별과 친구도 사라질 수 있어요.'}</p>
+          <p style="font-size:17px" id="slotInfo">${App.store.sync.slot() ? `이 기기의 기록 이름: <b>${esc(App.store.sync.slot())}</b> — 자동으로 저장돼요.` : '기록 이름을 정하지 않았어요. 위 버튼으로 이름을 고르면 아이마다 따로 저장돼요.'}</p>
           <div class="row-btns" style="justify-content:flex-start">
             <button class="btn small ink" id="slotPick">기록 이름 정하기·바꾸기</button>
             <button class="btn small" id="backupOut">기록 파일로 내려받기</button>
@@ -814,7 +814,7 @@ App.korean = (function () {
             <input type="file" id="backupIn" accept=".json,application/json" hidden>
           </div>
           <div id="slotList" class="b-files hint"></div>
-          <p class="hint">기록 이름은 집 PC에서 서버(node serve.js)로 열었을 때만 쓸 수 있어요. 아이마다 다른 이름을 써 주세요. 기록 파일은 어디서나 쓸 수 있어요(Netlify 주소 포함).</p>
+          <p class="hint">집 PC 서버로 열면 기록이 PC에, 인터넷 주소로 열면 이 기기의 브라우저에 아이마다 따로 저장돼요. 기록 파일은 어디서나 쓸 수 있어요.</p>
         </div>
 
         <div class="panel">

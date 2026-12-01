@@ -1,0 +1,444 @@
+{
+ "note": "인터넷 주소에서 처음 시작할 때 쓰는 기록. node tools/make-start-saves.js 로 다시 만들 수 있어요.",
+ "madeAt": "2026-12-01T11:50:45.796Z",
+ "saves": [
+  {
+   "name": "리아",
+   "snapshot": {
+    "app": "ona",
+    "savedAt": 1796124146652,
+    "data": {
+     "stars.bundle": 0,
+     "friendCounts": {
+      "panda": 1,
+      "bear": 1,
+      "hamster": 1,
+      "chick": 1,
+      "pig": 1,
+      "hedgehog": 1
+     },
+     "sentences": [
+      {
+       "id": "d0",
+       "text": "밖이 밝아서 책을 읽었어요.",
+       "tries": 0,
+       "wrong": 0,
+       "lastOk": null,
+       "lastAt": 0
+      },
+      {
+       "id": "d1",
+       "text": "연필을 깎아서 썼어요.",
+       "tries": 0,
+       "wrong": 0,
+       "lastOk": null,
+       "lastAt": 0
+      },
+      {
+       "id": "d2",
+       "text": "하늘이 맑고 넓어요.",
+       "tries": 0,
+       "wrong": 0,
+       "lastOk": null,
+       "lastAt": 0
+      },
+      {
+       "id": "d3",
+       "text": "잔디를 밟지 마세요.",
+       "tries": 0,
+       "wrong": 0,
+       "lastOk": null,
+       "lastAt": 0
+      },
+      {
+       "id": "d4",
+       "text": "할머니 댁에 갔어요.",
+       "tries": 0,
+       "wrong": 0,
+       "lastOk": null,
+       "lastAt": 0
+      },
+      {
+       "id": "d5",
+       "text": "친구와 같이 놀았어요.",
+       "tries": 0,
+       "wrong": 0,
+       "lastOk": null,
+       "lastAt": 0
+      },
+      {
+       "id": "d6",
+       "text": "신발 끈이 짧아요.",
+       "tries": 0,
+       "wrong": 0,
+       "lastOk": null,
+       "lastAt": 0
+      },
+      {
+       "id": "d7",
+       "text": "닭이 알을 낳았어요.",
+       "tries": 0,
+       "wrong": 0,
+       "lastOk": null,
+       "lastAt": 0
+      },
+      {
+       "id": "d8",
+       "text": "물이 너무 많아요.",
+       "tries": 0,
+       "wrong": 0,
+       "lastOk": null,
+       "lastAt": 0
+      },
+      {
+       "id": "d9",
+       "text": "라면이 보글보글 끓었어요.",
+       "tries": 0,
+       "wrong": 0,
+       "lastOk": null,
+       "lastAt": 0
+      },
+      {
+       "id": "d10",
+       "text": "무릎을 꿇고 앉았어요.",
+       "tries": 0,
+       "wrong": 0,
+       "lastOk": null,
+       "lastAt": 0
+      },
+      {
+       "id": "d11",
+       "text": "엄마와 방을 닦았어요.",
+       "tries": 0,
+       "wrong": 0,
+       "lastOk": null,
+       "lastAt": 0
+      },
+      {
+       "id": "d12",
+       "text": "볶음밥을 맛있게 먹었어요.",
+       "tries": 0,
+       "wrong": 0,
+       "lastOk": null,
+       "lastAt": 0
+      },
+      {
+       "id": "d13",
+       "text": "감기를 앓아서 쉬었어요.",
+       "tries": 0,
+       "wrong": 0,
+       "lastOk": null,
+       "lastAt": 0
+      },
+      {
+       "id": "d14",
+       "text": "우리 집 마당은 넓어요.",
+       "tries": 0,
+       "wrong": 0,
+       "lastOk": null,
+       "lastAt": 0
+      },
+      {
+       "id": "d15",
+       "text": "구멍이 뚫린 양말이 있어요.",
+       "tries": 0,
+       "wrong": 0,
+       "lastOk": null,
+       "lastAt": 0
+      },
+      {
+       "id": "d16",
+       "text": "길 잃은 고양이가 가엾어요.",
+       "tries": 0,
+       "wrong": 0,
+       "lastOk": null,
+       "lastAt": 0
+      },
+      {
+       "id": "d17",
+       "text": "가방 안에 아무것도 없어요.",
+       "tries": 0,
+       "wrong": 0,
+       "lastOk": null,
+       "lastAt": 0
+      },
+      {
+       "id": "d18",
+       "text": "밖에서 손을 깨끗이 씻었어요.",
+       "tries": 0,
+       "wrong": 0,
+       "lastOk": null,
+       "lastAt": 0
+      },
+      {
+       "id": "d19",
+       "text": "동생과 함께 노래를 불렀어요.",
+       "tries": 0,
+       "wrong": 0,
+       "lastOk": null,
+       "lastAt": 0
+      }
+     ],
+     "stars.easy": 5,
+     "spentStars": 5,
+     "stars.balloon": 5
+    }
+   }
+  },
+  {
+   "name": "리온",
+   "snapshot": {
+    "app": "ona",
+    "savedAt": 1796125162167,
+    "data": {
+     "spentStars": 450,
+     "friendCounts": {
+      "chick": 1,
+      "hamster": 1,
+      "fox": 1,
+      "hedgehog": 1,
+      "otter": 1,
+      "owl": 1,
+      "tiger": 1,
+      "cow": 1,
+      "monkey": 1,
+      "koala": 1,
+      "panda": 1,
+      "redpanda": 1,
+      "raccoon": 1,
+      "bear": 1,
+      "sheep": 1,
+      "pig": 1,
+      "penguin": 1,
+      "frog": 1,
+      "squirrel": 1,
+      "lion": 1,
+      "duck": 4,
+      "fennec": 1,
+      "kiwi": 2,
+      "boar": 2,
+      "rooster": 1,
+      "kangaroo": 1,
+      "seahorse": 2,
+      "badger": 2,
+      "swan": 2,
+      "jelly": 1,
+      "arcticfox": 1,
+      "snail": 2,
+      "magpie": 1,
+      "polarbear": 1,
+      "ant": 1,
+      "giraffe": 1,
+      "starfish": 2,
+      "camel": 2,
+      "platypus": 1,
+      "orangutan": 1,
+      "croc": 2,
+      "seaotter": 1,
+      "bunny": 1,
+      "mouse": 1,
+      "clownfish": 4,
+      "toucan": 2,
+      "capybara": 1,
+      "peacock": 1,
+      "zebra": 1,
+      "turtle": 1,
+      "armadillo": 1,
+      "hippo": 1,
+      "butterfly": 1,
+      "sparrow": 1,
+      "horse": 2,
+      "ladybug": 2,
+      "cheetah": 1,
+      "chinchilla": 1,
+      "puffer": 4,
+      "puppy": 1,
+      "dolphin": 1,
+      "snowleopard": 1,
+      "sloth": 1,
+      "flamingo": 1,
+      "goldfish": 1,
+      "bat": 1,
+      "guineapig": 1,
+      "wolf": 1,
+      "mole": 1
+     },
+     "stars.easy": 89,
+     "stars.poke-fix": 146,
+     "stars.poke-space": 20,
+     "stars.poke-choose": 37,
+     "stars.blocks2": 20,
+     "stars.bundle": 6,
+     "sentences": [
+      {
+       "id": "d0",
+       "text": "밖이 밝아서 책을 읽었어요.",
+       "tries": 0,
+       "wrong": 0,
+       "lastOk": null,
+       "lastAt": 0
+      },
+      {
+       "id": "d1",
+       "text": "연필을 깎아서 썼어요.",
+       "tries": 0,
+       "wrong": 0,
+       "lastOk": null,
+       "lastAt": 0
+      },
+      {
+       "id": "d2",
+       "text": "하늘이 맑고 넓어요.",
+       "tries": 1,
+       "wrong": 1,
+       "lastOk": false,
+       "lastAt": 1796111242367
+      },
+      {
+       "id": "d3",
+       "text": "잔디를 밟지 마세요.",
+       "tries": 0,
+       "wrong": 0,
+       "lastOk": null,
+       "lastAt": 0
+      },
+      {
+       "id": "d4",
+       "text": "할머니 댁에 갔어요.",
+       "tries": 2,
+       "wrong": 2,
+       "lastOk": false,
+       "lastAt": 1796112138171
+      },
+      {
+       "id": "d5",
+       "text": "친구와 같이 놀았어요.",
+       "tries": 0,
+       "wrong": 0,
+       "lastOk": null,
+       "lastAt": 0
+      },
+      {
+       "id": "d6",
+       "text": "신발 끈이 짧아요.",
+       "tries": 0,
+       "wrong": 0,
+       "lastOk": null,
+       "lastAt": 0
+      },
+      {
+       "id": "d7",
+       "text": "닭이 알을 낳았어요.",
+       "tries": 0,
+       "wrong": 0,
+       "lastOk": null,
+       "lastAt": 0
+      },
+      {
+       "id": "d8",
+       "text": "물이 너무 많아요.",
+       "tries": 2,
+       "wrong": 1,
+       "lastOk": true,
+       "lastAt": 1796112021499
+      },
+      {
+       "id": "d9",
+       "text": "라면이 보글보글 끓었어요.",
+       "tries": 0,
+       "wrong": 0,
+       "lastOk": null,
+       "lastAt": 0
+      },
+      {
+       "id": "d10",
+       "text": "무릎을 꿇고 앉았어요.",
+       "tries": 0,
+       "wrong": 0,
+       "lastOk": null,
+       "lastAt": 0
+      },
+      {
+       "id": "d11",
+       "text": "엄마와 방을 닦았어요.",
+       "tries": 0,
+       "wrong": 0,
+       "lastOk": null,
+       "lastAt": 0
+      },
+      {
+       "id": "d12",
+       "text": "볶음밥을 맛있게 먹었어요.",
+       "tries": 0,
+       "wrong": 0,
+       "lastOk": null,
+       "lastAt": 0
+      },
+      {
+       "id": "d13",
+       "text": "감기를 앓아서 쉬었어요.",
+       "tries": 2,
+       "wrong": 1,
+       "lastOk": true,
+       "lastAt": 1796111836404
+      },
+      {
+       "id": "d14",
+       "text": "우리 집 마당은 넓어요.",
+       "tries": 0,
+       "wrong": 0,
+       "lastOk": null,
+       "lastAt": 0
+      },
+      {
+       "id": "d15",
+       "text": "구멍이 뚫린 양말이 있어요.",
+       "tries": 0,
+       "wrong": 0,
+       "lastOk": null,
+       "lastAt": 0
+      },
+      {
+       "id": "d16",
+       "text": "길 잃은 고양이가 가엾어요.",
+       "tries": 0,
+       "wrong": 0,
+       "lastOk": null,
+       "lastAt": 0
+      },
+      {
+       "id": "d17",
+       "text": "가방 안에 아무것도 없어요.",
+       "tries": 0,
+       "wrong": 0,
+       "lastOk": null,
+       "lastAt": 0
+      },
+      {
+       "id": "d18",
+       "text": "밖에서 손을 깨끗이 씻었어요.",
+       "tries": 0,
+       "wrong": 0,
+       "lastOk": null,
+       "lastAt": 0
+      },
+      {
+       "id": "d19",
+       "text": "동생과 함께 노래를 불렀어요.",
+       "tries": 1,
+       "wrong": 1,
+       "lastOk": false,
+       "lastAt": 1796110044397
+      }
+     ],
+     "stars.tens": 9,
+     "stars.batchim": 78,
+     "stars.balloon": 12,
+     "stars.poke-fill": 25,
+     "stars.train": 10,
+     "stars.cookie": 1
+    }
+   }
+  }
+ ]
+}

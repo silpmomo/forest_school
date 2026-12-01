@@ -1,5 +1,5 @@
 // 오프라인에서도 열리도록: 먼저 네트워크, 실패하면 저장해 둔 파일
-const CACHE = 'ona2-v5';
+const CACHE = 'ona2-v6';
 const FILES = [
   './', 'index.html', 'css/app.css', 'manifest.webmanifest', 'icon.svg',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png', 'icons/apple-touch-icon.png',

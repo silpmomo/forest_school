@@ -7,7 +7,7 @@ App.store = (function () {
   const PREFIX = 'ona.';
   const memory = {};
   // 기기마다 따로 두는 값: 서버 기록에 넣지 않는다 (API 키는 절대 보내지 않음)
-  const DEVICE_ONLY = new Set(['apiKey', 'saveSlot', 'savedAt', 'model', 'mute', 'kInput', 'bgm', 'bgmVol']);
+  const DEVICE_ONLY = new Set(['apiKey', 'saveSlot', 'savedAt', 'model', 'mute', 'kInput', 'bgm', 'bgmVol', 'localSaves']);
 
   function get(key, fallback) {
     try {
@@ -89,8 +89,9 @@ App.store = (function () {
       const r = await fetch('/api/saves', { cache: 'no-store' });
       if (!r.ok) { serverOk = false; return null; }
       serverOk = true;
-      const j = await r.json();
-      return Array.isArray(j.slots) ? j.slots : [];
+      const j = await r.json().catch(() => null);
+      if (!j || !Array.isArray(j.slots)) { serverOk = false; return null; }
+      return j.slots;
     } catch (e) { serverOk = false; return null; }
   }
 
@@ -98,12 +99,14 @@ App.store = (function () {
   async function pull() {
     const s = slot();
     if (!s) return false;
+    // 먼저 집 PC 서버가 있는지 본다. 인터넷 주소(GitHub Pages)에는 서버가 없으니 브라우저 기록 그대로 쓴다
+    const slots = await listSlots();
+    if (slots === null) return false;
+    // 서버에서 지운 기록이면 이 기기의 연결도 끊는다 (다시 만들지 않음) → 첫 화면에서 기록 이름을 다시 고른다
+    if (!slots.includes(s)) { remove('saveSlot'); return false; }
     try {
       const r = await fetch(url(s), { cache: 'no-store' });
-      // 서버에서 지운 기록이면 이 기기의 연결도 끊는다 (다시 만들지 않음) → 첫 화면에서 기록 이름을 다시 고른다
-      if (r.status === 404) { serverOk = true; remove('saveSlot'); return false; }
-      if (!r.ok) { serverOk = false; return false; }
-      serverOk = true;
+      if (!r.ok) return false;
       const snap = await r.json();
       if ((Number(snap.savedAt) || 0) > get('savedAt', 0)) { apply(snap); return true; }
       if ((Number(snap.savedAt) || 0) < get('savedAt', 0)) push();
@@ -133,11 +136,52 @@ App.store = (function () {
     if (slot() === name) remove('saveSlot');
   }
 
+  /* ---------------- 서버가 없을 때(인터넷 주소): 이 브라우저 안에 아이마다 따로 ----------------
+     지금 노는 아이의 기록은 보통 저장 칸에, 다른 아이들 기록은 localSaves 에 넣어 둔다.
+     처음 여는 이름이면 data/start-saves.json(집 PC 서버에서 가져온 시작 기록)으로 시작한다 */
+  function localSaves() {
+    const o = get('localSaves', {});
+    return o && typeof o === 'object' && !Array.isArray(o) ? o : {};
+  }
+  async function startSaves() {
+    try {
+      const r = await fetch('data/start-saves.json', { cache: 'no-cache' });
+      if (!r.ok) return {};
+      const j = await r.json();
+      const out = {};
+      (j.saves || []).forEach(s => { if (SLOT_RE.test(s.name) && s.snapshot && s.snapshot.app === 'ona') out[s.name] = s.snapshot; });
+      return out;
+    } catch (e) { return {}; }
+  }
+  // 이름을 바꾸면: 지금 기록은 지금 이름으로 넣어 두고, 고른 이름의 기록(없으면 시작 기록, 그것도 없으면 빈 기록)을 꺼낸다
+  function useLocal(name, seed) {
+    if (!SLOT_RE.test(name)) throw new Error('이름은 한글·영문·숫자로 20자까지 써 주세요');
+    const all = localSaves();
+    const cur = slot();
+    if (cur === name) return 'same';
+    if (cur) all[cur] = snapshot();
+    let result;
+    if (all[name]) { apply(all[name]); result = 'loaded'; }
+    else if (seed) { apply(seed, true); result = 'seeded'; }
+    else if (!cur) { result = 'created'; }              // 이름 없이 놀던 기록에 이름만 붙인다
+    else { apply({ app: 'ona', savedAt: Date.now(), data: {} }); result = 'created'; }
+    delete all[name];
+    rawSet('localSaves', all);
+    rawSet('saveSlot', name);
+    return result;
+  }
+  function deleteLocal(name) {
+    const all = localSaves();
+    delete all[name];
+    rawSet('localSaves', all);
+    if (slot() === name) remove('saveSlot');
+  }
+
   // 브라우저가 저장소를 함부로 지우지 않게 부탁한다 (지원하는 브라우저만)
   try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {}); } catch (e) { /* 무시 */ }
 
   return {
     get, set, remove, keys, snapshot, apply,
-    sync: { slot, pull, push, listSlots, useSlot, deleteSlot, SLOT_RE, available: () => serverOk },
+    sync: { slot, pull, push, listSlots, useSlot, deleteSlot, localSaves, startSaves, useLocal, deleteLocal, SLOT_RE, available: () => serverOk },
   };
 })();

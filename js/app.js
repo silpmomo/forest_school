@@ -133,10 +133,7 @@ App.home = function () {
 App.chooseSave = async function (fromParent) {
   const S = App.store.sync;
   const slots = await S.listSlots();
-  if (slots === null) {
-    if (fromParent) App.ui.toast('PC 서버로 열었을 때만 쓸 수 있어요');
-    return;
-  }
+  if (slots === null) return App.chooseLocal(fromParent);
   const esc = App.hangul.esc;
   const cur = S.slot();
   const layer = document.createElement('div');
@@ -171,6 +168,50 @@ App.chooseSave = async function (fromParent) {
   layer.querySelector('#slotMake').addEventListener('click', () => {
     const name = layer.querySelector('#slotNew').value.trim();
     if (slots.includes(name)) { layer.querySelector('#slotMsg').textContent = '이미 있는 이름이에요. 위에서 눌러 주세요.'; return; }
+    use(name);
+  });
+  layer.querySelector('#slotLater').addEventListener('click', () => {
+    try { sessionStorage.setItem('ona.slotLater', '1'); } catch (e) { /* 무시 */ }
+    layer.remove();
+  });
+};
+
+/* 인터넷 주소(서버 없음)에서 기록 고르기: 이 브라우저 안에 아이마다 따로 저장 */
+App.chooseLocal = async function (fromParent) {
+  const S = App.store.sync;
+  const esc = App.hangul.esc;
+  const seeds = await S.startSaves();
+  const cur = S.slot();
+  const names = [...new Set([...Object.keys(seeds), ...Object.keys(S.localSaves()), ...(cur ? [cur] : [])])];
+  const layer = document.createElement('div');
+  layer.className = 'reveal save-pick';
+  layer.innerHTML = `
+    <div class="reveal-card" role="dialog" aria-label="기록 이름 고르기">
+      <h2>누구의 기록일까요?</h2>
+      <p class="hint">별과 동물 친구는 이 기기의 브라우저에 아이마다 따로 저장돼요.</p>
+      ${names.length ? `<div class="choices">${names.map(s => `<button class="btn ${s === cur ? 'mint' : ''}" data-s="${esc(s)}">${esc(s)}</button>`).join('')}</div>` : ''}
+      <div class="field" style="width:100%"><label for="slotNew">새 이름</label><input id="slotNew" maxlength="20" autocomplete="off"></div>
+      <div class="row-btns">
+        <button class="btn apricot" id="slotMake">새 이름으로 시작</button>
+        <button class="btn" id="slotLater">${fromParent ? '닫기' : '나중에'}</button>
+      </div>
+      <p class="hint" id="slotMsg" style="color:var(--bad)"></p>
+    </div>`;
+  document.body.appendChild(layer);
+  const use = name => {
+    try {
+      const hasPlay = !cur && App.store.keys('stars.').length > 0;
+      if (hasPlay && (seeds[name] || S.localSaves()[name]) && !window.confirm(`'${name}' 기록을 불러올까요? 이 기기에서 이름 없이 모은 별과 친구 대신 '${name}' 기록으로 바뀌어요.`)) return;
+      const r = S.useLocal(name, seeds[name]);
+      layer.remove();
+      App.go('home');
+      App.ui.toast(r === 'created' ? `'${name}' 기록을 시작해요` : `'${name}' 기록으로 놀아요`);
+    } catch (e) { layer.querySelector('#slotMsg').textContent = e.message; }
+  };
+  layer.querySelectorAll('[data-s]').forEach(b => b.addEventListener('click', () => use(b.dataset.s)));
+  layer.querySelector('#slotMake').addEventListener('click', () => {
+    const name = layer.querySelector('#slotNew').value.trim();
+    if (names.includes(name)) { layer.querySelector('#slotMsg').textContent = '이미 있는 이름이에요. 위에서 눌러 주세요.'; return; }
     use(name);
   });
   layer.querySelector('#slotLater').addEventListener('click', () => {
