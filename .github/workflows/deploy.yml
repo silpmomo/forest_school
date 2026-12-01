@@ -1,0 +1,44 @@
+name: Deploy to Pages
+
+# main 에 올리면 GitHub Pages 로 자동 배포된다
+# 기존 앱: https://<계정>.github.io/<저장소>/   새 그림 세트: .../<저장소>/v2/
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      # 설치할 패키지가 없다 — 파일을 dist/ 로 모으기만 한다
+      - name: Check scripts
+        run: for f in js/*.js v2/js/*.js serve.js sw.js v2/sw.js build.js tools/*.js; do node --check "$f"; done
+      - run: node build.js --no-zip
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

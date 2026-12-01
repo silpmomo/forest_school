@@ -1,0 +1,15 @@
+# 올리면 안 되는 것
+# 문항지 사진(아이 이름), GPT 원본 그림
+reference/
+# 아이들 기록 (별, 동물 친구)
+saves/
+# 이 PC의 개발 도구 설정
+.claude/
+
+# 만들어지는 것
+dist/
+놀이학교-앱.zip
+# 잘라 낸 조각 원본 (앱에서 쓰는 것은 v2/images 에 있음)
+/images/
+node_modules/
+*.tmp
