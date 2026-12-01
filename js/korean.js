@@ -133,6 +133,11 @@ App.korean = (function () {
             <span class="small">첫소리·가운데소리·받침 블록으로 글자 만들기</span>
             <span class="small">모은 별 ${[0, 1, 2].reduce((t, l) => t + App.store.get('stars.blocks' + l, 0), 0)}개</span>
           </button>
+          <button class="k-card" id="space" style="background:var(--mint)">
+            <span class="big">띄어쓰기</span>
+            <span class="small">붙어 버린 문장에서 띄어 쓸 곳 찾기</span>
+            <span class="small">모은 별 ${App.store.get('stars.poke-space', 0)}개 · 문제마다 별 2개</span>
+          </button>
           <button class="k-card" id="poke" style="background:var(--pink)">
             <span class="big">포켓몬 한글 퀴즈</span>
             <span class="small">쌍받침·겹받침·띄어쓰기, 6단계로 한글 마스터 되기</span>
@@ -155,6 +160,7 @@ App.korean = (function () {
     app.querySelector('#blocks').addEventListener('click', () => { App.sound.tap(); App.blocks.menu(); });
     app.querySelector('#easy').addEventListener('click', () => { App.sound.tap(); App.easy.play(); });
     app.querySelector('#poke').addEventListener('click', () => { App.sound.tap(); App.pokemon.menu(); });
+    app.querySelector('#space').addEventListener('click', () => { App.sound.tap(); App.pokemon.playChapter('space'); });
     app.querySelector('#parent').addEventListener('click', gate);
   }
 

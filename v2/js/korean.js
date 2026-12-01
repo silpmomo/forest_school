@@ -103,6 +103,7 @@ App.korean = (function () {
       { title: '받아쓰기', sub: `문장 ${list.length}개 중 ${done}개 맞힘`, pic: 'char/hedgehog-stand', who: '고슴도치', stars: App.store.get('stars.dictation', 0), badge: review ? `다시 볼 문장 ${review}` : '', onClick: dictationSheet },
       { title: '받침 쏙쏙', sub: '바른 받침 낱말 고르기', pic: 'char/fox-stand', who: '여우', stars: App.store.get('stars.batchim', 0), onClick: batchimGame },
       { title: '한글 블록', sub: '블록으로 글자 만들기', pic: 'char/bird-stand', who: '파랑 새', stars: sum([0, 1, 2].map(l => 'stars.blocks' + l)), onClick: () => App.blocks.menu() },
+      { title: '띄어쓰기', sub: '띄어 쓸 곳 찾기', pic: 'char/hedgehog-cheer', who: '고슴도치', stars: App.store.get('stars.poke-space', 0), badge: '문제마다 별 2', onClick: () => App.pokemon.playChapter('space') },
       { title: '포켓몬 한글 퀴즈', sub: '6단계 한글 마스터', pic: 'char/bear-stand', who: '흰 곰', stars: sum(App.store.keys('stars.poke-')), onClick: () => App.pokemon.menu() },
     ];
     const app = document.getElementById('app');

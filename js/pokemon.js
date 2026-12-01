@@ -326,5 +326,13 @@ App.pokemon = (function () {
     round();
   }
 
-  return { menu };
+  // 국어 첫 화면에서 한 단계로 바로 가기 (예: 'space' 띄어쓰기)
+  async function playChapter(id) {
+    try { await load(); } catch (e) { menu(); return; }
+    const ci = data.chapters.findIndex(c => c.id === id);
+    if (ci < 0) { menu(); return; }
+    play(ci);
+  }
+
+  return { menu, playChapter };
 })();
